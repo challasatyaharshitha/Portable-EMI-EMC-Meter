@@ -20,7 +20,7 @@ For the simulations, a $50\text{ MHz}$ clock was considered:
 
 $$f_0 = 50\text{ MHz}, \quad T = 20\text{ ns}$$
 
-![Clock Signal](Figures/clock signal.png)
+![Clock Signal](Figures/clock%20signal.png)
 
 ## Effect of Rise/Fall Time and Duty Cycle
 
@@ -46,7 +46,7 @@ $$C_{2k} = 0.$$
 
 Thus, an ideal symmetric $50\%$-duty-cycle clock suppresses all even-order harmonics. This property is particularly useful for EMI/EMC characterization of high-speed digital clocks, since it provides a clear spectral signature of waveform symmetry. In practical systems, deviations from $50\%$ duty cycle or asymmetry between the rise and fall times cause the suppressed even harmonics to reappear. These even-order components can therefore provide a useful indication of non-ideal switching behavior and waveform asymmetry.
 
-![FFT spectra of the 50 MHz trapezoidal clock for different rise/fall times and duty cycles](Figures/Even Harmonics Supression.png)
+![FFT spectra of the 50 MHz trapezoidal clock for different rise/fall times and duty cycles](Figures/Even%20Harmonics%20Supression.png)
 
 *Figure: FFT spectra of the $50\text{ MHz}$ trapezoidal clock for different rise/fall times and duty cycles.*
 
@@ -88,7 +88,7 @@ $$\frac{1}{\tau} = 100\text{ MHz}, \quad \frac{1}{T_r} = 500\text{ MHz}.$$
 
 The analytical spectrum together with the FFT harmonics and these asymptotic regions is shown below.
 
-![Analytical and FFT spectrum of the 50 MHz trapezoidal clock](Figures/Gain_dB plot.png)
+![Analytical and FFT spectrum of the 50 MHz trapezoidal clock](Figures/Response.png)
 
 *Figure: Analytical and FFT spectrum of the $50\text{ MHz}$ trapezoidal clock, showing the $(1/\tau)$ and $(1/T_r)$ break frequencies and the corresponding spectral roll-off.*
 
@@ -98,13 +98,13 @@ This plot is important for EMI/EMC analysis because it shows that the high-frequ
 
 The first prototype (V1) was developed as a compact, low-cost EMI/EMC sensing platform based on a coil-type sensing element and an analog front-end (AFE). The PCB was designed and fabricated as a compact board, with the sensing and signal-conditioning circuitry integrated into a portable form factor.
 
-![V1 PCB Layout](Figures/PCB Design.png)
+![V1 PCB Layout](Figures/PCB%20design.png)
 
 The assembled V1 prototype was experimentally tested using external test equipment to characterize its response to electrical excitation.
 
 | Measured Frequency Response | Experimental Setup |
 | :---: | :---: |
-| ![Measured frequency response](Figures/Response.png) | ![Experimental setup](Figures/Exp setup.png) |
+| ![Measured frequency response](Figures/Gain_dB%20plot.png) | ![Experimental setup](Figures/Exp%20setup.jpg) |
 
 The frequency response was characterized by sweeping the excitation frequency of a radiating coil at an approximately $5\text{ cm}$ coil-to-sensor distance. The gain-bandwidth product of the whole system from coil to AFE output was calculated to be:
 
