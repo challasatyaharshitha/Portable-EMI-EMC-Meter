@@ -20,19 +20,21 @@ For the simulations, a $50\text{ MHz}$ clock was considered:
 
 $$f_0 = 50\text{ MHz}, \quad T = 20\text{ ns}$$
 
+![Clock Signal](Figures/clock signal.png)
+
 ## Effect of Rise/Fall Time and Duty Cycle
 
 In many practical digital-clock applications, the duty cycle is designed to be close to $50\%$. This condition is particularly interesting from an EMI/EMC perspective because, for the symmetric case ($T_r = T_f$), the Fourier-series coefficient can be written as
 
-$$|C_n| = \frac{2A\tau}{T} \left| \frac{\sin(n\pi T_r / T)}{n\pi T_r / T} \right| \left| \frac{\sin(n\pi \tau / T)}{n\pi \tau / T} \right|$$
+$$|C_n| = \frac{2A\tau}{T} \left| \frac{\sin(n\pi T_r / T)}{n\pi T_r / T} \right| \left| \frac{\sin(n\pi \tau / T)}{n\pi \tau / T} \right|.$$
 
 For a $50\%$ duty cycle,
 
-$$\tau = \frac{T}{2}$$
+$$\tau = \frac{T}{2},$$
 
 and therefore the second term becomes
 
-$$\left| \frac{\sin(n\pi / 2)}{n\pi / 2} \right|$$
+$$\left| \frac{\sin(n\pi / 2)}{n\pi / 2} \right|.$$
 
 For even harmonics ($n = 2k$),
 
@@ -40,23 +42,29 @@ $$\sin\left(\frac{2k\pi}{2}\right) = \sin(k\pi) = 0$$
 
 giving
 
-$$C_{2k} = 0$$
+$$C_{2k} = 0.$$
 
 Thus, an ideal symmetric $50\%$-duty-cycle clock suppresses all even-order harmonics. This property is particularly useful for EMI/EMC characterization of high-speed digital clocks, since it provides a clear spectral signature of waveform symmetry. In practical systems, deviations from $50\%$ duty cycle or asymmetry between the rise and fall times cause the suppressed even harmonics to reappear. These even-order components can therefore provide a useful indication of non-ideal switching behavior and waveform asymmetry.
 
-![FFT spectra of the 50 MHz trapezoidal clock for different rise/fall times and duty cycles](Figures/Even%20HarmonicsSupression.png)
+![FFT spectra of the 50 MHz trapezoidal clock for different rise/fall times and duty cycles](Figures/Even Harmonics Supression.png)
+
+*Figure: FFT spectra of the $50\text{ MHz}$ trapezoidal clock for different rise/fall times and duty cycles.*
 
 As shown in the figure above, this characteristic is clearly visible in the simulated spectra. For the symmetric case with $T_r = T_f = 2\text{ ns}$ and a $50\%$ duty cycle, the even-order harmonics are suppressed, while the odd-order harmonics remain prominent. For the other two cases, either the rise and fall times are asymmetric or the duty cycle deviates from $50\%$, resulting in the reappearance of the even-order harmonics. This demonstrates that both the duty cycle and the symmetry of the transition times play an important role in determining the harmonic content of a practical digital clock.
 
 ## Spectral Envelope
 
-Taking the logarithm of the analytical expression above and using $f = \frac{n}{T}$, the frequency-dependent terms can be written as
+Taking the logarithm of the analytical expression above and using
+
+$$f = \frac{n}{T},$$
+
+the frequency-dependent terms can be written as
 
 $$\frac{\sin(n\pi T_r / T)}{n\pi T_r / T} = \frac{\sin(\pi f T_r)}{\pi f T_r}$$
 
 and
 
-$$\frac{\sin(n\pi \tau / T)}{n\pi \tau / T} = \frac{\sin(\pi f \tau)}{\pi f \tau}$$
+$$\frac{\sin(n\pi \tau / T)}{n\pi \tau / T} = \frac{\sin(\pi f \tau)}{\pi f \tau}.$$
 
 For the asymptotic regions, this gives
 
@@ -64,21 +72,25 @@ $$|C_n| \propto f^0, \quad f \ll \frac{1}{\tau}$$
 
 $$|C_n| \propto f^{-1}, \quad \frac{1}{\tau} \ll f \ll \frac{1}{T_r}$$
 
-$$|C_n| \propto f^{-2}, \quad f \gg \frac{1}{T_r}$$
+$$|C_n| \propto f^{-2}, \quad f \gg \frac{1}{T_r}.$$
 
 Hence, in decibels,
 
-$$|C_n|_{\text{dB}} \propto 0\text{ dB/decade}$$
+$$|C_n|_{\text{dB}} \propto 0\text{ dB / decade}$$
 
-$$|C_n|_{\text{dB}} \propto -20\text{ dB/decade}$$
+$$|C_n|_{\text{dB}} \propto -20\text{ dB / decade}$$
 
-$$|C_n|_{\text{dB}} \propto -40\text{ dB/decade}$$
+$$|C_n|_{\text{dB}} \propto -40\text{ dB / decade}.$$
 
 For $\tau = 10\text{ ns}$ and $T_r = T_f = 2\text{ ns}$,
 
-$$\frac{1}{\tau} = 100\text{ MHz}, \quad \frac{1}{T_r} = 500\text{ MHz}$$
+$$\frac{1}{\tau} = 100\text{ MHz}, \quad \frac{1}{T_r} = 500\text{ MHz}.$$
 
-![Analytical and FFT spectrum of the 50 MHz trapezoidal clock](Figures/Response.png)
+The analytical spectrum together with the FFT harmonics and these asymptotic regions is shown below.
+
+![Analytical and FFT spectrum of the 50 MHz trapezoidal clock](Figures/Gain_dB plot.png)
+
+*Figure: Analytical and FFT spectrum of the $50\text{ MHz}$ trapezoidal clock, showing the $(1/\tau)$ and $(1/T_r)$ break frequencies and the corresponding spectral roll-off.*
 
 This plot is important for EMI/EMC analysis because it shows that the high-frequency content of a digital clock is determined strongly by its pulse width and rise/fall time. Thus, even a clock with a relatively low fundamental frequency can produce significant spectral components at much higher frequencies.
 
@@ -86,19 +98,17 @@ This plot is important for EMI/EMC analysis because it shows that the high-frequ
 
 The first prototype (V1) was developed as a compact, low-cost EMI/EMC sensing platform based on a coil-type sensing element and an analog front-end (AFE). The PCB was designed and fabricated as a compact board, with the sensing and signal-conditioning circuitry integrated into a portable form factor.
 
+![V1 PCB Layout](Figures/PCB Design.png)
+
 The assembled V1 prototype was experimentally tested using external test equipment to characterize its response to electrical excitation.
 
-### Measured Frequency Response
-
-![Gain dB plot](Figures/Gain%20dB%20plot.png)
-
-### Experimental Setup
-
-![Experimental setup](Figures/Exp%20setup.png)
+| Measured Frequency Response | Experimental Setup |
+| :---: | :---: |
+| ![Measured frequency response](Figures/Response.png) | ![Experimental setup](Figures/Exp setup.png) |
 
 The frequency response was characterized by sweeping the excitation frequency of a radiating coil at an approximately $5\text{ cm}$ coil-to-sensor distance. The gain-bandwidth product of the whole system from coil to AFE output was calculated to be:
 
-$$\text{GBW}_{\text{exp}} \approx 50 \times 3\text{ kHz} \approx 150\text{ kHz}$$
+$$\text{GBW}_{\text{exp}} \approx 50 \times 3\text{ kHz} \approx 150\text{ kHz}.$$
 
 This measurement establishes the baseline frequency response and bandwidth limitation of the V1 sensing system. The V1 implementation establishes the basic sensing concept and provides the experimental foundation for the higher-bandwidth versions of the system.
 
