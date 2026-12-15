@@ -44,7 +44,7 @@ $$C_{2k} = 0$$
 
 Thus, an ideal symmetric $50\%$-duty-cycle clock suppresses all even-order harmonics. This property is particularly useful for EMI/EMC characterization of high-speed digital clocks, since it provides a clear spectral signature of waveform symmetry. In practical systems, deviations from $50\%$ duty cycle or asymmetry between the rise and fall times cause the suppressed even harmonics to reappear. These even-order components can therefore provide a useful indication of non-ideal switching behavior and waveform asymmetry.
 
-![FFT spectra of the 50 MHz trapezoidal clock for different rise/fall times and duty cycles](Figures/Even%20harmonicsSupression.png)
+![FFT spectra of the 50 MHz trapezoidal clock for different rise/fall times and duty cycles](Figures/Even%20HarmonicsSupression.png)
 
 As shown in the figure above, this characteristic is clearly visible in the simulated spectra. For the symmetric case with $T_r = T_f = 2\text{ ns}$ and a $50\%$ duty cycle, the even-order harmonics are suppressed, while the odd-order harmonics remain prominent. For the other two cases, either the rise and fall times are asymmetric or the duty cycle deviates from $50\%$, resulting in the reappearance of the even-order harmonics. This demonstrates that both the duty cycle and the symmetry of the transition times play an important role in determining the harmonic content of a practical digital clock.
 
@@ -90,11 +90,11 @@ The assembled V1 prototype was experimentally tested using external test equipme
 
 ### Measured Frequency Response
 
-![Gain dB plot](Figures/Gain%20db%20plot.png)
+![Gain dB plot](Figures/Gain%20dB%20plot.png)
 
 ### Experimental Setup
 
-![Experimental setup](Figures/EXP%20Setup.png)
+![Experimental setup](Figures/Exp%20setup.png)
 
 The frequency response was characterized by sweeping the excitation frequency of a radiating coil at an approximately $5\text{ cm}$ coil-to-sensor distance. The gain-bandwidth product of the whole system from coil to AFE output was calculated to be:
 
